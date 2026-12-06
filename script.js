@@ -17,6 +17,24 @@ const products = {
       detail: "長時間萃取 · 清甜順口",
       price: "NT$ 140",
       image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+      name: "經典美式咖啡",
+      detail: "義式濃縮 · 純粹清爽",
+      price: "NT$ 120",
+      image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+      name: "濃縮咖啡",
+      detail: "緊實油脂 · 強烈餘韻",
+      price: "NT$ 100",
+      image: "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=800&q=85"
+    },
+    {
+      name: "摩卡咖啡",
+      detail: "巧克力香 · 綿密奶泡",
+      price: "NT$ 155",
+      image: "https://images.unsplash.com/photo-1578374173713-32f6ae6f3971?auto=format&fit=crop&w=800&q=85"
     }
   ],
   tea: [
