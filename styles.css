@@ -82,7 +82,7 @@ h1 { font-size: clamp(48px, 5vw, 76px); line-height: 1.18; letter-spacing: -.035
 .story-copy > p:not(.eyebrow) { color: #765f43; line-height: 2; margin: 24px 0 30px; }
 
 .visit { padding: 90px 7%; display: grid; grid-template-columns: 1fr 1fr; align-items: end; background: #000; color: #fff4c7; }
-.visit-details { display: grid; grid-template-columns: repeat(6, 1fr); gap: 30px; border-top: 1px solid var(--line); padding-top: 30px; }
+.visit-details { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; border-top: 1px solid var(--line); padding-top: 30px; }
 .visit-details p { color: #e9dba6; line-height: 2; margin: 0; }
 .visit-details strong { color: #fff4c7; }
 
