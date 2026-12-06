@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOCTURNE ROASTERS 暗夜烘焙所 | 深夜精品咖啡與小批次深焙工藝</title>
+  
+  <!-- Google Fonts: Playfair Display, Noto Serif TC, Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Configuration & Custom Theme Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0A09',
+            espresso: '#161311',
+            espressoLight: '#1F1B18',
+            bronze: '#C88A55',
+            amberGold: '#E0A96D',
+            ivory: '#F2ECE4',
+            warmGray: '#9E958C',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', '"Noto Serif TC"', 'serif'],
+            serif: ['"Noto Serif TC"', '"Playfair Display"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          boxShadow: {
+            'bronze-glow': '0 10px 40px -10px rgba(200, 138, 85, 0.18)',
+            'card-dark': '0 20px 50px rgba(0, 0, 0, 0.7)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 自訂捲軸與全域質感細節 */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0A09;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(200, 138, 85, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C88A55;
+    }
+
+    body {
+      background-color: #0B0A09;
+      color: #F2ECE4;
+      font-family: 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* 細膩古銅金邊框與微光 */
+    .luxury-border {
+      border: 1px solid rgba(200, 138, 85, 0.18);
+    }
+    .luxury-border-hover {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .luxury-border-hover:hover {
+      border-color: rgba(224, 169, 109, 0.55);
+      box-shadow: 0 12px 36px -8px rgba(200, 138, 85, 0.16);
+      transform: translateY(-3px);
+    }
+
+    /* 自訂 Range Slider 樣式 */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 4px;
+      background: rgba(200, 138, 85, 0.25);
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 18px;
+      width: 18px;
+      border-radius: 50%;
+      background: #E0A96D;
+      border: 2px solid #0B0A09;
+      box-shadow: 0 0 12px rgba(224, 169, 109, 0.65);
+      margin-top: -7px;
+      transition: transform 0.2s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    /* 咖啡熱氣微動畫 */
+    @keyframes floatSteam {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+        opacity: 0.25;
+      }
+      50% {
+        transform: translateY(-14px) scale(1.06);
+        opacity: 0.55;
+      }
+    }
+    .animate-steam {
+      animation: floatSteam 5s ease-in-out infinite;
+    }
+
+    /* 日期選擇器暗色化 */
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(76%) sepia(32%) saturate(583%) hue-rotate(344deg) brightness(94%) contrast(88%);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-bronze selection:text-obsidian">
+
+  <!-- ==================== 1. 頂部導覽列 (Sticky Glassmorphism Navbar) ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-obsidian/75 backdrop-blur-md border-b border-bronze/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- 品牌標誌 -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full luxury-border bg-espresso flex items-center justify-center relative overflow-hidden group-hover:border-amberGold/60 transition-colors">
+          <!-- 客製化 SVG 咖啡豆與新月徽章 -->
+          <svg class="w-5 h-5 text-amberGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+            <circle cx="16.5" cy="7.5" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display text-base sm:text-lg tracking-[0.2em] text-ivory font-semibold block leading-none">NOCTURNE</span>
+          <span class="font-serif text-[11px] tracking-[0.28em] text-bronze block mt-1">暗夜烘焙所</span>
+        </div>
+      </a>
+
+      <!-- 桌面版導覽連結 -->
+      <nav class="hidden md:flex items-center gap-8 text-sm tracking-widest text-warmGray">
+        <a href="#philosophy" class="hover:text-amberGold transition-colors py-2">品牌哲學</a>
+        <a href="#menu" class="hover:text-amberGold transition-colors py-2">暗夜豆單</a>
+        <a href="#brew-guide" class="hover:text-amberGold transition-colors py-2">手沖計算機</a>
+        <a href="#lounge" class="hover:text-amberGold transition-colors py-2">空間與預約</a>
+      </nav>
+
+      <!-- 右側功能區：購物車與手機選單按鈕 -->
+      <div class="flex items-center gap-3">
+        <button id="open-cart-btn" aria-label="開啟購物車" class="relative p-2.5 sm:px-4 sm:py-2 rounded-full bg-espresso luxury-border hover:border-amberGold/60 text-ivory flex items-center gap-2 transition-all group">
+          <svg class="w-5 h-5 text-bronze group-hover:text-amberGold transition-colors" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+          </svg>
+          <span class="hidden sm:inline text-xs tracking-widest text-warmGray group-hover:text-ivory">購物袋</span>
+          <span id="cart-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-bronze text-obsidian text-xs font-semibold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- 行動裝置漢堡選單按鈕 -->
+        <button id="mobile-menu-btn" aria-label="開啟選單" class="md:hidden p-2.5 rounded-full bg-espresso luxury-border text-ivory hover:text-amberGold">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 行動裝置下拉選單 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-espresso/95 backdrop-blur-xl border-b border-bronze/20 px-6 py-5 space-y-4">
+      <a href="#philosophy" class="mobile-nav-link block text-sm tracking-widest text-ivory/90 hover:text-amberGold py-1.5">品牌哲學</a>
+      <a href="#menu" class="mobile-nav-link block text-sm tracking-widest text-ivory/90 hover:text-amberGold py-1.5">暗夜豆單</a>
+      <a href="#brew-guide" class="mobile-nav-link block text-sm tracking-widest text-ivory/90 hover:text-amberGold py-1.5">手沖計算機</a>
+      <a href="#lounge" class="mobile-nav-link block text-sm tracking-widest text-ivory/90 hover:text-amberGold py-1.5">空間與預約</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. 首屏主視覺 (Hero Section) ==================== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+    <!-- 背景攝影與暗黑漸層遮罩 -->
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=2000&q=85" 
+        onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/0B0A09/C88A55?text=NOCTURNE+ROASTERS';"
+        alt="暗夜精品手沖咖啡氛圍" 
+        class="w-full h-full object-cover object-center scale-105 opacity-35"
+      />
+      <!-- 多層暗黑暈影與古銅微光 -->
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian via-obsidian/70 to-obsidian"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200,138,85,0.12)_0%,rgba(11,10,9,0.92)_70%)]"></div>
+    </div>
+
+    <!-- 裝飾性同心圓星軌 -->
+    <div class="absolute w-[540px] h-[540px] sm:w-[760px] sm:h-[760px] rounded-full border border-bronze/10 pointer-events-none"></div>
+    <div class="absolute w-[360px] h-[360px] sm:w-[520px] sm:h-[520px] rounded-full border border-bronze/15 pointer-events-none"></div>
+
+    <!-- 主視覺文字內容 -->
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-espresso/90 luxury-border mb-8">
+        <span class="w-1.5 h-1.5 rounded-full bg-amberGold animate-pulse"></span>
+        <span class="text-xs tracking-[0.28em] text-amberGold uppercase">Small-Batch Dark Roast • Taipei</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-ivory leading-tight sm:leading-[1.22] tracking-wide mb-6">
+        在深夜的靜謐中，<br class="hidden sm:inline" />
+        萃取靈魂的<span class="text-transparent bg-clip-text bg-gradient-to-r from-bronze via-amberGold to-bronze">深邃香氣</span>
+      </h1>
+
+      <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-warmGray font-light leading-relaxed mb-10">
+        NOCTURNE ROASTERS 專注於午夜時分的小批次慢火深焙工藝。我們捨棄浮誇酸調，深入探索黑巧克力、煙燻雪松與酒釀黑櫻桃的絲絨醇厚層次。
+      </p>
+
+      <!-- 雙行動呼籲按鈕 -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-bronze to-amberGold text-obsidian font-medium text-sm tracking-[0.2em] hover:brightness-110 transition-all shadow-bronze-glow">
+          探索單品豆單
+        </a>
+        <a href="#lounge" class="w-full sm:w-auto px-8 py-4 rounded-full bg-espresso/80 backdrop-blur-sm luxury-border text-ivory hover:border-amberGold/70 hover:text-amberGold text-sm tracking-[0.2em] transition-all">
+          預約吧台席次
+        </a>
+      </div>
+
+      <!-- 底部捲動引導線 -->
+      <div class="mt-16 sm:mt-20 flex flex-col items-center gap-2 text-warmGray/70">
+        <span class="text-[10px] tracking-[0.35em] uppercase">Scroll to Explore</span>
+        <div class="w-px h-10 bg-gradient-to-b from-bronze/70 to-transparent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 品牌哲學 (Roastery Philosophy) ==================== -->
+  <section id="philosophy" class="py-24 sm:py-32 relative border-t border-bronze/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <!-- 左欄：視覺與烘焙曲線圖騰 -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-2xl overflow-hidden luxury-border bg-espresso shadow-card-dark">
+            <img 
+              src="https://images.unsplash.com/photo-1611162458324-aae1eb4129a4?auto=format&fit=crop&w=1000&q=85" 
+              onerror="this.onerror=null;this.src='https://placehold.co/800x1000/161311/C88A55?text=DARK+ROAST+CRAFT';"
+              alt="深焙咖啡豆與鑄鐵烘焙機" 
+              class="w-full h-[420px] sm:h-[500px] object-cover opacity-85 hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+            
+            <!-- 浮動工藝徽章卡片 -->
+            <div class="absolute bottom-5 left-5 right-5 p-5 rounded-xl bg-obsidian/90 backdrop-blur-md luxury-border">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs tracking-[0.2em] text-amberGold uppercase">Roast Curve Profile</span>
+                <span class="font-display text-xs text-warmGray">Batch #N-042</span>
+              </div>
+              <!-- 純 SVG 烘焙升溫曲線視覺化 -->
+              <svg class="w-full h-14 overflow-visible" viewBox="0 0 300 50">
+                <defs>
+                  <linearGradient id="curveGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#9E958C" stop-opacity="0.3"/>
+                    <stop offset="50%" stop-color="#C88A55"/>
+                    <stop offset="100%" stop-color="#E0A96D"/>
+                  </linearGradient>
+                </defs>
+                <path d="M 5 44 Q 85 42, 150 26 T 295 8" fill="none" stroke="url(#curveGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="195" cy="18" r="3.5" fill="#C88A55"/>
+                <circle cx="275" cy="9" r="4.5" fill="#E0A96D"/>
+                <text x="172" y="34" fill="#9E958C" font-size="9" font-family="sans-serif">一爆 196°C</text>
+                <text x="242" y="25" fill="#E0A96D" font-size="9" font-family="sans-serif">二爆 215°C</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右欄：雙欄編輯排版敘事與數據亮點 -->
+        <div class="lg:col-span-7 space-y-8">
+          <div>
+            <p class="text-xs tracking-[0.32em] text-bronze uppercase mb-3">01 / Roastery Philosophy</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory leading-snug">
+              馴服烈焰的邊界，<br />只為留住那一抹焦糖化絲絨
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-warmGray text-sm sm:text-base leading-relaxed font-light">
+            <p>
+              真正的深焙從不是焦苦的代名詞。我們與衣索比亞、瓜地馬拉及曼特寧產區小農直接合作，嚴選高密度高海拔硬豆，使其足以承受長時間慢火熱傳導，將有機酸轉化為厚實甘甜的焦糖與可可脂香氣。
+            </p>
+            <p>
+              每鍋僅烘焙 5 公斤，由烘豆師在深夜靜謐中聆聽豆表裂響，精準掌控梅納反應與發展期比例。出爐後歷經恆溫避光養豆，讓二氧化碳優雅釋放，呈現如黑絲絨般順滑的醇厚度（Body）。
+            </p>
+          </div>
+
+          <!-- 數據亮點網格 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-bronze/15">
+            <div class="p-5 rounded-xl bg-espresso luxury-border">
+              <div class="font-display text-2xl sm:text-3xl font-semibold text-amberGold mb-1">215°C</div>
+              <div class="text-xs text-ivory tracking-wider mb-1">精準二爆控制</div>
+              <p class="text-xs text-warmGray">毫秒級風門與火力微調，鎖住油脂卻不滲油</p>
+            </div>
+            <div class="p-5 rounded-xl bg-espresso luxury-border">
+              <div class="font-display text-2xl sm:text-3xl font-semibold text-amberGold mb-1">48 hrs</div>
+              <div class="text-xs text-ivory tracking-wider mb-1">恆溫靜置熟成</div>
+              <p class="text-xs text-warmGray">18°C 避光排氣熟成，釋放深層酒釀與木質調</p>
+            </div>
+            <div class="p-5 rounded-xl bg-espresso luxury-border">
+              <div class="font-display text-2xl sm:text-3xl font-semibold text-amberGold mb-1">5 kg</div>
+              <div class="text-xs text-ivory tracking-wider mb-1">小批次手工慢焙</div>
+              <p class="text-xs text-warmGray">鑄鐵半熱風鍋爐，確保每顆生豆受熱均勻飽滿</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 互動式精選豆單與飲品 (Interactive Menu & Beans) ==================== -->
+  <section id="menu" class="py-24 sm:py-32 bg-espresso/40 border-t border-bronze/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- 區塊標題與分類篩選標籤 -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="text-xs tracking-[0.32em] text-bronze uppercase mb-3">02 / Nocturne Selection</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory">暗夜精選豆單與特調</h2>
+        </div>
+
+        <!-- 分類篩選器 -->
+        <div id="menu-filters" class="flex flex-wrap gap-2.5">
+          <button data-category="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs tracking-widest transition-all bg-bronze text-obsidian font-medium">
+            全部品項
+          </button>
+          <button data-category="pour-over" class="filter-btn px-5 py-2.5 rounded-full text-xs tracking-widest transition-all bg-espresso luxury-border text-warmGray hover:text-ivory">
+            單品手沖
+          </button>
+          <button data-category="espresso" class="filter-btn px-5 py-2.5 rounded-full text-xs tracking-widest transition-all bg-espresso luxury-border text-warmGray hover:text-ivory">
+            義式特調
+          </button>
+          <button data-category="cold-drip" class="filter-btn px-5 py-2.5 rounded-full text-xs tracking-widest transition-all bg-espresso luxury-border text-warmGray hover:text-ivory">
+            深夜冰滴
+          </button>
+        </div>
+      </div>
+
+      <!-- 動態渲染商品卡片網格 -->
+      <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- 由 JavaScript 動態填入 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 互動式手沖比例計算機與計時器 (Interactive Pour-Over Brew Guide) ==================== -->
+  <section id="brew-guide" class="py-24 sm:py-32 relative border-t border-bronze/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-xs tracking-[0.32em] text-bronze uppercase mb-3">03 / Extraction Ritual</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mb-4">暗夜三段式手沖計算機</h2>
+        <p class="text-sm sm:text-base text-warmGray font-light">
+          針對中深焙與深焙豆款設計的 90°C 低擾流萃取公式。調整粉量與粉水比，並使用內建計時器精準掌握每一段注水節奏。
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-espresso luxury-border p-6 sm:p-10 shadow-card-dark">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          <!-- 左側：參數控制面板 -->
+          <div class="lg:col-span-6 space-y-8">
+            <!-- 咖啡粉克數滑桿 -->
+            <div class="p-5 rounded-2xl bg-obsidian/70 luxury-border">
+              <div class="flex items-center justify-between mb-4">
+                <label for="dose-slider" class="text-sm tracking-wider text-ivory">咖啡粉克數 (Coffee Dose)</label>
+                <span class="font-display text-2xl font-semibold text-amberGold"><span id="dose-value">20</span> <span class="text-xs text-warmGray">g</span></span>
+              </div>
+              <input id="dose-slider" type="range" min="15" max="30" value="20" step="1" class="w-full" />
+              <div class="flex justify-between text-[11px] text-warmGray mt-2">
+                <span>15g (單人獨享)</span>
+                <span>22g</span>
+                <span>30g (雙人分享)</span>
+              </div>
+            </div>
+
+            <!-- 粉水比選擇按鈕 -->
+            <div>
+              <label class="block text-sm tracking-wider text-ivory mb-3">萃取粉水比例 (Brew Ratio)</label>
+              <div class="grid grid-cols-3 gap-3">
+                <button type="button" data-ratio="13" class="ratio-btn p-3.5 rounded-xl bg-obsidian/70 luxury-border text-center transition-all hover:border-amberGold/50">
+                  <div class="font-display text-lg text-ivory font-semibold">1 : 13</div>
+                  <div class="text-[11px] text-warmGray mt-0.5">濃郁醇厚</div>
+                </button>
+                <button type="button" data-ratio="15" class="ratio-btn active p-3.5 rounded-xl bg-bronze/20 border border-amberGold text-center transition-all">
+                  <div class="font-display text-lg text-amberGold font-semibold">1 : 15</div>
+                  <div class="text-[11px] text-ivory mt-0.5">黃金均衡</div>
+                </button>
+                <button type="button" data-ratio="17" class="ratio-btn p-3.5 rounded-xl bg-obsidian/70 luxury-border text-center transition-all hover:border-amberGold/50">
+                  <div class="font-display text-lg text-ivory font-semibold">1 : 17</div>
+                  <div class="text-[11px] text-warmGray mt-0.5">清爽甘甜</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- 三段式注水克數拆解 -->
+            <div class="p-5 rounded-2xl bg-obsidian/70 luxury-border space-y-4">
+              <div class="flex items-center justify-between border-b border-bronze/15 pb-3">
+                <span class="text-xs tracking-widest text-warmGray uppercase">目標總注水量</span>
+                <span class="font-display text-2xl font-bold text-ivory"><span id="total-water">300</span> <span class="text-xs text-bronze">ml / g</span></span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <div id="stage-card-1" class="p-3 rounded-xl bg-espresso luxury-border transition-all">
+                  <div class="text-[11px] text-bronze mb-1">01. 悶蒸</div>
+                  <div class="font-display text-lg font-semibold text-ivory"><span id="water-bloom">40</span>g</div>
+                  <div class="text-[10px] text-warmGray mt-1">0:00 - 0:35</div>
+                </div>
+                <div id="stage-card-2" class="p-3 rounded-xl bg-espresso luxury-border transition-all">
+                  <div class="text-[11px] text-bronze mb-1">02. 第一段注水</div>
+                  <div class="font-display text-lg font-semibold text-ivory">+<span id="water-pour1">140</span>g</div>
+                  <div class="text-[10px] text-warmGray mt-1">至 <span id="cum-pour1">180</span>g (1:15)</div>
+                </div>
+                <div id="stage-card-3" class="p-3 rounded-xl bg-espresso luxury-border transition-all">
+                  <div class="text-[11px] text-bronze mb-1">03. 第二段注水</div>
+                  <div class="font-display text-lg font-semibold text-ivory">+<span id="water-pour2">120</span>g</div>
+                  <div class="text-[10px] text-warmGray mt-1">至 <span id="cum-pour2">300</span>g (2:10)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側：互動式圓形手沖計時器 -->
+          <div class="lg:col-span-6 flex flex-col items-center justify-center p-6 sm:p-8 rounded-2xl bg-obsidian/80 luxury-border">
+            <!-- 圓環計時視覺 -->
+            <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center mb-6">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(200, 138, 85, 0.15)" stroke-width="4" />
+                <circle id="timer-progress-ring" cx="60" cy="60" r="54" fill="none" stroke="#E0A96D" stroke-width="4" stroke-linecap="round" stroke-dasharray="339.292" stroke-dashoffset="339.292" class="transition-all duration-300" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+                <span class="text-[11px] tracking-[0.25em] text-bronze uppercase mb-1">Brew Timer</span>
+                <div id="timer-display" class="font-display text-4xl sm:text-5xl font-bold text-ivory tracking-wider">00:00</div>
+                <span class="text-[11px] text-warmGray mt-1.5">建議水溫 90°C</span>
+              </div>
+            </div>
+
+            <!-- 動態階段引導提示框 -->
+            <div id="brew-stage-banner" class="w-full p-4 rounded-xl bg-espresso luxury-border text-center mb-6">
+              <div id="brew-stage-title" class="text-sm font-medium text-amberGold mb-1">準備就緒 • 溫杯與潤濕濾紙</div>
+              <div id="brew-stage-desc" class="text-xs text-warmGray">倒入 <span id="hint-dose">20</span>g 咖啡粉並輕拍整平，按下「開始計時」展開萃取</div>
+            </div>
+
+            <!-- 計時器操作按鈕 -->
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <button id="timer-toggle-btn" class="flex-1 sm:flex-none px-7 py-3 rounded-full bg-gradient-to-r from-bronze to-amberGold text-obsidian font-medium text-xs tracking-[0.2em] hover:brightness-110 transition-all">
+                開始計時
+              </button>
+              <button id="timer-reset-btn" class="px-6 py-3 rounded-full bg-espresso luxury-border text-warmGray hover:text-ivory hover:border-amberGold/50 text-xs tracking-[0.2em] transition-all">
+                重置
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. 門市空間與線上訂位 (Lounge & Reservation) ==================== -->
+  <section id="lounge" class="py-24 sm:py-32 bg-espresso/40 border-t border-bronze/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- 左側：深夜空間介紹與營業資訊 -->
+        <div class="lg:col-span-6 space-y-8">
+          <div>
+            <p class="text-xs tracking-[0.32em] text-bronze uppercase mb-3">04 / Midnight Lounge</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory leading-snug mb-4">
+              城市入睡後的秘密吧台
+            </h2>
+            <p class="text-sm sm:text-base text-warmGray font-light leading-relaxed">
+              僅設 12 席黑胡桃木吧台座位，搭配黑膠爵士低頻音場與微光燭影。在這裡沒有喧囂的筆電敲擊聲，只有手沖壺細水長流的聲響與咖啡脂的醇香。
+            </p>
+          </div>
+
+          <!-- 空間氛圍照片 -->
+          <div class="rounded-2xl overflow-hidden luxury-border relative h-64 sm:h-72">
+            <img 
+              src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=85" 
+              onerror="this.onerror=null;this.src='https://placehold.co/1000x600/161311/C88A55?text=NOCTURNE+LOUNGE';"
+              alt="暗夜烘焙所吧台空間" 
+              class="w-full h-full object-cover opacity-80"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-5 text-xs tracking-widest text-amberGold">
+              ✦ 吧台全席次採預約制 • 提供單品手沖品飲套餐
+            </div>
+          </div>
+
+          <!-- 營業資訊卡片 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-espresso luxury-border">
+              <div class="text-xs text-bronze tracking-widest uppercase mb-2">營業時間 / Hours</div>
+              <div class="text-sm text-ivory font-medium">週二至週日 14:00 – 00:00</div>
+              <div class="text-xs text-warmGray mt-1">每週一公休（深夜最後點單 23:15）</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-espresso luxury-border">
+              <div class="text-xs text-bronze tracking-widest uppercase mb-2">烘焙所地址 / Location</div>
+              <div class="text-sm text-ivory font-medium">台北市大安區敦化南路一段 161 巷 42 號</div>
+              <div class="text-xs text-warmGray mt-1">捷運忠孝敦化站 8 號出口步行 4 分鐘</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：互動式線上預約吧台體驗表單 -->
+        <div class="lg:col-span-6">
+          <div class="p-6 sm:p-10 rounded-3xl bg-espresso luxury-border shadow-card-dark">
+            <div class="mb-6">
+              <h3 class="font-serif text-2xl font-bold text-ivory mb-2">線上預約吧台體驗</h3>
+              <p class="text-xs sm:text-sm text-warmGray">預約保留 15 分鐘，每位低消為一杯單品手沖或深夜特調。</p>
+            </div>
+
+            <form id="reservation-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="res-name" class="block text-xs tracking-wider text-warmGray mb-2">貴賓姓名 *</label>
+                  <input id="res-name" type="text" required placeholder="例如：林先生 / 陳小姐" class="w-full px-4 py-3 rounded-xl bg-obsidian luxury-border text-sm text-ivory placeholder-warmGray/40 focus:outline-none focus:border-amberGold transition-colors" />
+                </div>
+                <div>
+                  <label for="res-phone" class="block text-xs tracking-wider text-warmGray mb-2">聯絡電話 *</label>
+                  <input id="res-phone" type="tel" required placeholder="0912-345-678" class="w-full px-4 py-3 rounded-xl bg-obsidian luxury-border text-sm text-ivory placeholder-warmGray/40 focus:outline-none focus:border-amberGold transition-colors" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="res-date" class="block text-xs tracking-wider text-warmGray mb-2">預約日期 *</label>
+                  <input id="res-date" type="date" required class="w-full px-4 py-3 rounded-xl bg-obsidian luxury-border text-sm text-ivory focus:outline-none focus:border-amberGold transition-colors" />
+                </div>
+                <div>
+                  <label for="res-time" class="block text-xs tracking-wider text-warmGray mb-2">預約時段 *</label>
+                  <select id="res-time" required class="w-full px-4 py-3 rounded-xl bg-obsidian luxury-border text-sm text-ivory focus:outline-none focus:border-amberGold transition-colors">
+                    <option value="15:00">15:00 午後微光</option>
+                    <option value="19:30">19:30 夜幕初垂</option>
+                    <option value="21:00" selected>21:00 深夜靜謐</option>
+                    <option value="22:30">22:30 午夜場次</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="res-guests" class="block text-xs tracking-wider text-warmGray mb-2">席次人數 *</label>
+                  <select id="res-guests" required class="w-full px-4 py-3 rounded-xl bg-obsidian luxury-border text-sm text-ivory focus:outline-none focus:border-amberGold transition-colors">
+                    <option value="1 位">1 位（吧台獨享）</option>
+                    <option value="2 位" selected>2 位（雙人吧台）</option>
+                    <option value="3 位">3 位</option>
+                    <option value="4 位">4 位</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="res-note" class="block text-xs tracking-wider text-warmGray mb-2">風味偏好或備註（選填）</label>
+                <textarea id="res-note" rows="3" placeholder="例如：偏好煙燻可可調性、希望體驗手沖互動講解..." class="w-full px-4 py-3 rounded-xl bg-obsidian luxury-border text-sm text-ivory placeholder-warmGray/40 focus:outline-none focus:border-amberGold transition-colors"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 rounded-full bg-gradient-to-r from-bronze to-amberGold text-obsidian font-semibold text-sm tracking-[0.2em] hover:brightness-110 transition-all shadow-bronze-glow">
+                確認預約吧台席次
+              </button>
+            </form>
+
+            <!-- 預約成功顯示卡片 (預設隱藏) -->
+            <div id="reservation-success" class="hidden mt-6 p-5 rounded-2xl bg-obsidian border border-amberGold/50 space-y-2">
+              <div class="flex items-center gap-2 text-amberGold font-medium text-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+                <span>吧台席次預約已確認</span>
+              </div>
+              <p id="reservation-summary" class="text-xs text-warmGray leading-relaxed"></p>
+              <button type="button" id="reset-reservation-btn" class="text-xs text-bronze underline hover:text-amberGold pt-1">
+                修改或新增其他預約
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 頁尾 (Footer) ==================== -->
+  <footer class="py-12 bg-obsidian border-t border-bronze/15 text-center sm:text-left">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div>
+        <div class="font-display text-lg tracking-[0.22em] text-ivory">NOCTURNE ROASTERS</div>
+        <div class="text-xs text-warmGray mt-1">© 2026 暗夜烘焙所 版權所有 • Crafted in the Dark.</div>
+      </div>
+      <div class="flex items-center gap-6 text-xs tracking-widest text-warmGray">
+        <a href="#philosophy" class="hover:text-amberGold transition-colors">品牌哲學</a>
+        <a href="#menu" class="hover:text-amberGold transition-colors">暗夜豆單</a>
+        <a href="#brew-guide" class="hover:text-amberGold transition-colors">手沖指南</a>
+        <a href="#lounge" class="hover:text-amberGold transition-colors">預約席次</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 7. 側邊滑出式購物車 (Slide-out Cart Drawer) ==================== -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  
+  <aside id="cart-drawer" aria-label="購物車側邊欄" class="fixed top-0 right-0 h-full w-full max-w-md bg-espresso border-l border-bronze/25 z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-2xl">
+    <!-- 購物車標頭 -->
+    <div class="px-6 py-5 border-b border-bronze/15 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-lg font-bold text-ivory">暗夜選豆購物袋</h3>
+        <p class="text-xs text-warmGray mt-0.5">單筆滿 NT$ 1,200 享低溫宅配免運</p>
+      </div>
+      <button id="close-cart-btn" aria-label="關閉購物車" class="p-2 rounded-full bg-obsidian luxury-border text-warmGray hover:text-amberGold transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 購物車商品列表 -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- 由 JavaScript 動態渲染 -->
+    </div>
+
+    <!-- 購物車底部結帳區 -->
+    <div class="p-6 bg-obsidian/90 border-t border-bronze/20 space-y-4">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-warmGray">商品小計</span>
+        <span id="cart-subtotal" class="font-display text-xl font-bold text-amberGold">NT$ 0</span>
+      </div>
+      <button id="checkout-btn" disabled class="w-full py-3.5 rounded-full bg-gradient-to-r from-bronze to-amberGold text-obsidian font-semibold text-sm tracking-[0.2em] hover:brightness-110 transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+        前往結帳
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== 優雅 Toast 通知元件 ==================== -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- ==================== 核心互動 JavaScript ==================== -->
+  <script>
+    /**
+     * 1. 精品豆單與飲品資料庫
+     */
+    const MENU_ITEMS = [
+      {
+        id: 'bean-midnight-mandheling',
+        category: 'pour-over',
+        categoryLabel: '單品手沖 • 熟豆 200g',
+        name: '黑曜石陳年曼特寧',
+        origin: '印尼 蘇門答臘林東 • 濕剝法',
+        roastLevel: 5, // 1-5 烘焙度
+        roastLabel: '深烘焙 Dark Roast',
+        notes: ['75% 黑巧克力', '煙燻雪松', '炙燒黑糖'],
+        price: 680,
+        image: 'https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'bean-velvet-yirgacheffe',
+        category: 'pour-over',
+        categoryLabel: '單品手沖 • 熟豆 200g',
+        name: '夜幕酒釀耶加雪菲',
+        origin: '衣索比亞 科契爾 • 厭氧日曬',
+        roastLevel: 3,
+        roastLabel: '中深烘焙 Full City',
+        notes: ['酒漬黑櫻桃', '可可碎粒', '紅酒單寧'],
+        price: 750,
+        image: 'https://images.unsplash.com/photo-1587734195507-6f5950fb57e7?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'bean-antigua-volcano',
+        category: 'pour-over',
+        categoryLabel: '單品手沖 • 熟豆 200g',
+        name: '安提瓜火山灰深焙',
+        origin: '瓜地馬拉 貝拉卡摩娜 • 水洗',
+        roastLevel: 4,
+        roastLabel: '中深至深焙',
+        notes: ['烤榛果', '焦糖奶油', '煙燻烏梅'],
+        price: 620,
+        image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'esp-nocturne-blend',
+        category: 'espresso',
+        categoryLabel: '義式特調 • 配方豆 250g',
+        name: 'NOCTURNE 午夜配方 01',
+        origin: '巴西喜拉朵 × 蘇門答臘 × 宏都拉斯',
+        roastLevel: 5,
+        roastLabel: '經典義式深焙',
+        notes: ['濃縮可可脂', '烘焙核桃', '太妃糖'],
+        price: 580,
+        image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'esp-smoked-amber-latte',
+        category: 'espresso',
+        categoryLabel: '義式特調 • 吧台限定',
+        name: '煙燻琥珀海鹽拿鐵',
+        origin: '雙份 Ristretto × 炙燒黑糖海鹽奶霜',
+        roastLevel: 4,
+        roastLabel: '絲絨義式萃取',
+        notes: ['炙燒焦糖', '絲絨牛乳', '海鹽尾韻'],
+        price: 240,
+        image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'cold-bourbon-drip',
+        category: 'cold-drip',
+        categoryLabel: '深夜冰滴 • 250ml 玻璃瓶裝',
+        name: '波本桶陳發酵冰滴',
+        origin: '哥倫比亞 慧蘭 • 12 小時低溫萃取',
+        roastLevel: 4,
+        roastLabel: '72 小時冷藏熟成',
+        notes: ['威士忌酒香', '黑莓果醬', '香草莢'],
+        price: 320,
+        image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    /**
+     * 2. 全域狀態管理
+     */
+    let currentCategory = 'all';
+    let cart = [];
+
+    // 手沖計算機與計時器狀態
+    let brewDose = 20;
+    let brewRatio = 15;
+    let timerSeconds = 0;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    /**
+     * 3. 優雅 Toast 通知系統 (取代 alert)
+     */
+    function showToast(title, message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto p-4 rounded-2xl bg-espresso/95 backdrop-blur-md border border-amberGold/50 shadow-card-dark transform translate-y-4 opacity-0 transition-all duration-300 flex items-start gap-3';
+      
+      toast.innerHTML = `
+        <div class="w-2 h-2 rounded-full bg-amberGold mt-1.5 shrink-0"></div>
+        <div class="flex-1">
+          <div class="text-xs font-semibold tracking-wider text-amberGold">${title}</div>
+          <div class="text-xs text-ivory/90 mt-0.5 leading-relaxed">${message}</div>
+        </div>
+      `;
+
+      container.appendChild(toast);
+
+      // 進場動畫
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      // 3.5 秒後自動消失
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    /**
+     * 4. 渲染精選豆單與篩選功能
+     */
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const filteredItems = currentCategory === 'all' 
+        ? MENU_ITEMS 
+        : MENU_ITEMS.filter(item => item.category === currentCategory);
+
+      grid.innerHTML = filteredItems.map(item => {
+        // 生成烘焙度 5 格視覺條
+        const roastBars = Array.from({ length: 5 }, (_, idx) => {
+          const active = idx < item.roastLevel;
+          return `<span class="h-1.5 flex-1 rounded-full ${active ? 'bg-gradient-to-r from-bronze to-amberGold' : 'bg-obsidian'}"></span>`;
+        }).join('');
+
+        // 生成風味標籤
+        const noteTags = item.notes.map(note => 
+          `<span class="px-2.5 py-1 rounded-md bg-obsidian/90 border border-bronze/20 text-[11px] text-warmGray">${note}</span>`
+        ).join('');
+
+        return `
+          <article class="rounded-2xl bg-espresso luxury-border luxury-border-hover overflow-hidden flex flex-col justify-between group">
+            <div>
+              <!-- 產品圖與分類標籤 -->
+              <div class="relative h-52 overflow-hidden bg-obsidian">
+                <img 
+                  src="${item.image}" 
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x400/161311/C88A55?text=NOCTURNE';"
+                  alt="${item.name}" 
+                  class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-espresso via-transparent to-obsidian/40"></div>
+                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-md luxury-border text-[11px] tracking-wider text-amberGold">
+                  ${item.categoryLabel}
+                </span>
+              </div>
+
+              <!-- 產品文字資訊 -->
+              <div class="p-6">
+                <h3 class="font-serif text-xl font-bold text-ivory group-hover:text-amberGold transition-colors">${item.name}</h3>
+                <p class="text-xs text-warmGray mt-1">${item.origin}</p>
+
+                <!-- 烘焙度視覺條 -->
+                <div class="mt-4 pt-4 border-t border-bronze/10">
+                  <div class="flex items-center justify-between text-[11px] mb-1.5">
+                    <span class="text-warmGray">烘焙程度</span>
+                    <span class="text-bronze">${item.roastLabel}</span>
+                  </div>
+                  <div class="flex gap-1.5">
+                    ${roastBars}
+                  </div>
+                </div>
+
+                <!-- 風味筆記 -->
+                <div class="mt-4">
+                  <div class="text-[11px] text-warmGray mb-2">風味筆記 Tasting Notes</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${noteTags}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 價格與加入購物車按鈕 -->
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] text-warmGray block">售價</span>
+                <span class="font-display text-xl font-bold text-ivory">NT$ ${item.price}</span>
+              </div>
+              <button 
+                onclick="addToCart('${item.id}')" 
+                class="px-5 py-2.5 rounded-full bg-obsidian luxury-border hover:bg-bronze hover:text-obsidian hover:border-bronze text-ivory text-xs tracking-widest font-medium transition-all flex items-center gap-2"
+              >
+                <span>加入購物袋</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 綁定分類篩選事件
+    document.getElementById('menu-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('active', 'bg-bronze', 'text-obsidian', 'font-medium');
+        b.classList.add('bg-espresso', 'luxury-border', 'text-warmGray');
+      });
+
+      btn.classList.add('active', 'bg-bronze', 'text-obsidian', 'font-medium');
+      btn.classList.remove('bg-espresso', 'luxury-border', 'text-warmGray');
+
+      currentCategory = btn.dataset.category;
+      renderMenu();
+    });
+
+    /**
+     * 5. 手沖比例計算機與計時器邏輯
+     */
+    function updateBrewCalculations() {
+      const totalWater = brewDose * brewRatio;
+      const bloomWater = brewDose * 2; // 2 倍粉量悶蒸
+      const remainingWater = totalWater - bloomWater;
+      const pour1 = Math.round(remainingWater * 0.55);
+      const pour2 = totalWater - bloomWater - pour1;
+
+      document.getElementById('dose-value').textContent = brewDose;
+      document.getElementById('hint-dose').textContent = brewDose;
+      document.getElementById('total-water').textContent = totalWater;
+      document.getElementById('water-bloom').textContent = bloomWater;
+      document.getElementById('water-pour1').textContent = pour1;
+      document.getElementById('cum-pour1').textContent = bloomWater + pour1;
+      document.getElementById('water-pour2').textContent = pour2;
+      document.getElementById('cum-pour2').textContent = totalWater;
+
+      updateBrewStageUI();
+    }
+
+    function updateBrewStageUI() {
+      const bloomWater = brewDose * 2;
+      const totalWater = brewDose * brewRatio;
+      const remainingWater = totalWater - bloomWater;
+      const pour1 = Math.round(remainingWater * 0.55);
+      const cumPour1 = bloomWater + pour1;
+
+      const stageTitle = document.getElementById('brew-stage-title');
+      const stageDesc = document.getElementById('brew-stage-desc');
+      const cards = [
+        document.getElementById('stage-card-1'),
+        document.getElementById('stage-card-2'),
+        document.getElementById('stage-card-3')
+      ];
+
+      cards.forEach(c => c.classList.remove('border-amberGold', 'bg-bronze/15'));
+
+      if (timerSeconds === 0 && !isTimerRunning) {
+        stageTitle.textContent = '準備就緒 • 溫杯與潤濕濾紙';
+        stageDesc.textContent = `倒入 ${brewDose}g 咖啡粉並輕拍整平，按下「開始計時」展開萃取`;
+      } else if (timerSeconds <= 35) {
+        cards[0].classList.add('border-amberGold', 'bg-bronze/15');
+        stageTitle.textContent = '第一階段：溫柔悶蒸 (0:00 - 0:35)';
+        stageDesc.textContent = `中心由內向外畫圈注入 ${bloomWater}g 熱水，浸潤所有咖啡粉並靜置排氣`;
+      } else if (timerSeconds <= 75) {
+        cards[1].classList.add('border-amberGold', 'bg-bronze/15');
+        stageTitle.textContent = '第二階段：主體風味萃取 (0:35 - 1:15)';
+        stageDesc.textContent = `穩定細水柱再注入 ${pour1}g 熱水（電子秤總重達 ${cumPour1}g），帶出可可與堅果甜感`;
+      } else if (timerSeconds <= 130) {
+        cards[2].classList.add('border-amberGold', 'bg-bronze/15');
+        stageTitle.textContent = '第三階段：尾韻平衡調整 (1:15 - 2:10)';
+        stageDesc.textContent = `中心定點注水至總重 ${totalWater}g，提升醇厚度並避免過度萃取出雜澀味`;
+      } else {
+        stageTitle.textContent = '萃取完成 • 移開濾杯享用';
+        stageDesc.textContent = `輕輕搖晃分享壺使咖啡液均勻融合，享受深夜的深邃餘韻`;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const secs = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+
+      // 圓環進度條 (以 150 秒為滿圈基準)
+      const circumference = 339.292;
+      const progress = Math.min(timerSeconds / 150, 1);
+      const offset = circumference - progress * circumference;
+      document.getElementById('timer-progress-ring').style.strokeDashoffset = offset;
+
+      updateBrewStageUI();
+    }
+
+    // 滑桿監聽
+    document.getElementById('dose-slider').addEventListener('input', (e) => {
+      brewDose = parseInt(e.target.value, 10);
+      updateBrewCalculations();
+    });
+
+    // 粉水比按鈕監聽
+    document.querySelectorAll('.ratio-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ratio-btn').forEach(b => {
+          b.classList.remove('active', 'bg-bronze/20', 'border-amberGold');
+          b.classList.add('bg-obsidian/70', 'luxury-border');
+          b.querySelector('div:first-child').classList.replace('text-amberGold', 'text-ivory');
+        });
+
+        btn.classList.add('active', 'bg-bronze/20', 'border-amberGold');
+        btn.classList.remove('bg-obsidian/70', 'luxury-border');
+        btn.querySelector('div:first-child').classList.replace('text-ivory', 'text-amberGold');
+
+        brewRatio = parseInt(btn.dataset.ratio, 10);
+        updateBrewCalculations();
+      });
+    });
+
+    // 計時器開始/暫停
+    const timerToggleBtn = document.getElementById('timer-toggle-btn');
+    timerToggleBtn.addEventListener('click', () => {
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        timerToggleBtn.textContent = '繼續計時';
+      } else {
+        isTimerRunning = true;
+        timerToggleBtn.textContent = '暫停計時';
+        updateBrewStageUI();
+        timerInterval = setInterval(() => {
+          timerSeconds += 1;
+          updateTimerDisplay();
+        }, 1000);
+      }
+    });
+
+    // 計時器重置
+    document.getElementById('timer-reset-btn').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timerSeconds = 0;
+      timerToggleBtn.textContent = '開始計時';
+      updateTimerDisplay();
+    });
+
+    /**
+     * 6. 側邊滑出式購物車邏輯
+     */
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartBackdrop = document.getElementById('cart-backdrop');
+
+    function openCart() {
+      cartBackdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        cartBackdrop.classList.remove('opacity-0');
+        cartDrawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCart() {
+      cartBackdrop.classList.add('opacity-0');
+      cartDrawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        cartBackdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCart);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+
+    function addToCart(itemId) {
+      const product = MENU_ITEMS.find(i => i.id === itemId);
+      if (!product) return;
+
+      const existing = cart.find(c => c.id === itemId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+
+      renderCart();
+      showToast('已加入暗夜購物袋', `「${product.name}」已加入您的選購清單。`);
+    }
+
+    function updateCartQuantity(itemId, delta) {
+      const index = cart.findIndex(c => c.id === itemId);
+      if (index === -1) return;
+
+      cart[index].quantity += delta;
+      if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    function removeFromCart(itemId) {
+      cart = cart.filter(c => c.id !== itemId);
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const badge = document.getElementById('cart-badge');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+      badge.textContent = totalItems;
+      subtotalEl.textContent = `NT$ ${subtotal.toLocaleString()}`;
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-14 h-14 rounded-full bg-obsidian luxury-border flex items-center justify-center text-warmGray/50 mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+              </svg>
+            </div>
+            <p class="text-sm text-ivory mb-1">您的購物袋目前是空的</p>
+            <p class="text-xs text-warmGray">探索暗夜烘焙豆單，挑選屬於今晚的深邃風味</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="p-4 rounded-2xl bg-obsidian luxury-border flex gap-4 items-center">
+          <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-bronze/20" />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="text-sm font-medium text-ivory truncate">${item.name}</h4>
+              <button onclick="removeFromCart('${item.id}')" aria-label="移除商品" class="text-warmGray hover:text-amberGold text-xs">移除</button>
+            </div>
+            <div class="text-xs text-bronze mt-0.5">NT$ ${item.price}</div>
+            <div class="flex items-center gap-3 mt-2.5">
+              <div class="inline-flex items-center rounded-full bg-espresso luxury-border">
+                <button onclick="updateCartQuantity('${item.id}', -1)" class="w-7 h-7 flex items-center justify-center text-warmGray hover:text-ivory">-</button>
+                <span class="px-2.5 text-xs font-medium text-ivory">${item.quantity}</span>
+                <button onclick="updateCartQuantity('${item.id}', 1)" class="w-7 h-7 flex items-center justify-center text-warmGray hover:text-ivory">+</button>
+              </div>
+              <span class="text-xs text-warmGray ml-auto">小計 NT$ ${(item.price * item.quantity).toLocaleString()}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 結帳按鈕事件
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      if (cart.length === 0) return;
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      cart = [];
+      renderCart();
+      closeCart();
+      showToast('暗夜訂單已成立', `感謝您的訂購（總金額 NT$ ${totalAmount.toLocaleString()}），烘焙師將於今日新鮮接單排程。`);
+    });
+
+    /**
+     * 7. 線上預約吧台體驗表單
+     */
+    const resDateInput = document.getElementById('res-date');
+    // 預設日期為今天
+    const todayStr = new Date().toISOString().split('T')[0];
+    resDateInput.value = todayStr;
+    resDateInput.min = todayStr;
+
+    const reservationForm = document.getElementById('reservation-form');
+    const reservationSuccess = document.getElementById('reservation-success');
+    const reservationSummary = document.getElementById('reservation-summary');
+
+    reservationForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('res-name').value.trim();
+      const date = document.getElementById('res-date').value;
+      const time = document.getElementById('res-time').value;
+      const guests = document.getElementById('res-guests').value;
+
+      reservationSummary.textContent = `${name} 您好，我們已為您保留 ${date} ${time}（${guests}）的暗夜吧台席次。期待與您在深夜相遇。`;
+      reservationForm.classList.add('hidden');
+      reservationSuccess.classList.remove('hidden');
+
+      showToast('吧台席次預約成功', `已為您保留 ${date} ${time}（${guests}）席次。`);
+    });
+
+    document.getElementById('reset-reservation-btn').addEventListener('click', () => {
+      reservationSuccess.classList.add('hidden');
+      reservationForm.classList.remove('hidden');
+    });
+
+    /**
+     * 8. 行動版導覽選單切換
+     */
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // 頁面載入初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMenu();
+      updateBrewCalculations();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
